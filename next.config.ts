@@ -23,16 +23,18 @@ const nextConfig: NextConfig = {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
-              // connect.facebook.net = script del Meta Pixel; www.facebook.com/tr = envío de eventos
+              // connect.facebook.net = script del Meta Pixel; www.facebook.com/tr = envío de eventos.
+              // El pixel real (con config en Meta) envía por <form> POST dentro de un iframe oculto,
+              // por eso www.facebook.com también va en frame-src y form-action.
               "script-src 'self' 'unsafe-inline' https://connect.facebook.net",
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob: https:",
               "font-src 'self' data:",
               "connect-src 'self' https://connect.facebook.net https://www.facebook.com",
-              "frame-src https://www.google.com https://maps.google.com",
+              "frame-src https://www.google.com https://maps.google.com https://www.facebook.com",
               "frame-ancestors 'none'",
               "base-uri 'self'",
-              "form-action 'self'",
+              "form-action 'self' https://www.facebook.com",
               "object-src 'none'",
               "upgrade-insecure-requests",
             ].join('; '),
