@@ -5,7 +5,7 @@
 #   - Copia completa de la carpeta de imágenes (public/uploads)
 #   - Código y configuración del proyecto (app/) para reconstruirlo desde cero,
 #     excluyendo lo que se regenera (node_modules, .next) o vive en git (.git)
-#   - Configuración del sistema (config/): nginx, crontab, scripts de /home
+#   - Configuración del sistema (config/): Caddy, nginx (reserva), crontab, scripts de /home
 #   - Comprimido en un único .tar.gz con manifest.json
 #
 # El layout db/ + uploads/ se mantiene intacto para que restore.sh (panel web)
@@ -88,6 +88,7 @@ fi
 
 # --- Configuración del sistema (config/) ------------------------------------
 # Lo que vive fuera del proyecto y hace falta para dejar el server igual.
+cp -a /etc/caddy                 "$TMP/config/caddy"                 2>/dev/null || true
 cp -a /etc/nginx/sites-available "$TMP/config/nginx-sites-available" 2>/dev/null || true
 cp -a /home/ubuntu/scripts        "$TMP/config/home-scripts"         2>/dev/null || true
 crontab -l > "$TMP/config/crontab.ubuntu.txt" 2>/dev/null || true
