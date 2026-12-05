@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 import { INCLUDE_COLORES } from '@/lib/coloresServer'
 import HeroSlider from '@/components/public/HeroSlider'
@@ -64,6 +65,24 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+      <section className="max-w-4xl mx-auto px-4 py-12 text-center">
+        <h2 className="text-3xl font-bold text-gris-oscuro mb-6">Fábrica de muebles en El Palomar</h2>
+        <p className="text-gris-medio leading-relaxed mb-4">
+          Mueble UNO es una fábrica de muebles ubicada en El Palomar, Buenos Aires. Diseñamos, producimos y vendemos
+          nuestros propios muebles para cocina, baño, living, dormitorio, comedor y oficina, sin intermediarios y a
+          precio de fábrica.
+        </p>
+        <p className="text-gris-medio leading-relaxed mb-6">
+          También fabricamos muebles a medida —placards, cocinas y escritorios— y trabajamos con carpinteros y
+          estudios de arquitectura. Comprá online con envío a domicilio a todo el país y pagá en cuotas, o escribinos
+          por WhatsApp para que te asesoremos.
+        </p>
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold">
+          <Link href="/quienes-somos" className="text-rojo-principal hover:underline">Quiénes somos</Link>
+          <Link href="/muebles-a-medida" className="text-rojo-principal hover:underline">Muebles a medida</Link>
+          <Link href="/contacto" className="text-rojo-principal hover:underline">Contacto</Link>
+        </div>
+      </section>
     </>
   )
 }
