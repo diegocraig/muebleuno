@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { prisma } from '@/lib/prisma'
 import { INCLUDE_COLORES } from '@/lib/coloresServer'
 import HeroSlider from '@/components/public/HeroSlider'
@@ -7,8 +8,14 @@ import ProductoGrid from '@/components/public/ProductoGrid'
 import BannerDestacado from '@/components/public/BannerDestacado'
 import PromoPopup from '@/components/public/PromoPopup'
 import { promo12CuotasActiva, PROMO_12_CUOTAS_FLYER } from '@/lib/promos'
+import { jsonLdNegocio } from '@/lib/negocio'
+import { SITE_NAME } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+}
 
 async function getData() {
   const [sliderItems, categorias, destacados, novedades, config] = await Promise.all([
@@ -26,6 +33,15 @@ export default async function HomePage() {
 
   return (
     <>
+      {jsonLdNegocio().map((item, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(item).replace(/</g, '\\u003c') }}
+        />
+      ))}
+      {/* El hero es una imagen: el título principal va como texto para lectores de pantalla y buscadores. */}
+      <h1 className="sr-only">{`${SITE_NAME} — Fábrica de muebles en El Palomar, Buenos Aires`}</h1>
       {promo12CuotasActiva() && PROMO_12_CUOTAS_FLYER && <PromoPopup {...PROMO_12_CUOTAS_FLYER} />}
       <HeroSlider items={sliderItems} intervalo={config?.sliderIntervalo ?? 5} transicion={config?.sliderTransicion ?? 'fade'} />
       <BeneficiosBar />

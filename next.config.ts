@@ -4,6 +4,30 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   serverExternalPackages: ['sharp'],
+  async redirects() {
+    return [
+      { source: '/privacidad', destination: '/politica-de-privacidad', permanent: true },
+      { source: '/privacy', destination: '/politica-de-privacidad', permanent: true },
+      { source: '/privacy-policy', destination: '/politica-de-privacidad', permanent: true },
+    ]
+  },
+  // Negociación de contenido para agentes de IA: si el cliente pide
+  // `Accept: text/markdown`, la misma URL responde en Markdown (src/app/md/).
+  // Los navegadores nunca mandan ese Accept, así que no afecta a las personas.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          // Fuera: rutas internas/privadas y archivos (llms.txt, sitemap.xml, imágenes…)
+          source: '/:path((?!_next/|api/|uploads/|feed/|md/|admin|render|backups|.*\\.[a-zA-Z0-9]{2,5}$).*)',
+          has: [{ type: 'header', key: 'accept', value: '(.*)text/markdown(.*)' }],
+          destination: '/md/:path',
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    }
+  },
   async headers() {
     return [
       {

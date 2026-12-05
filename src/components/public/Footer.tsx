@@ -40,6 +40,7 @@ export default async function Footer() {
             <li><Link href="/promociones" className="hover:text-white transition-colors">Promociones</Link></li>
             <li><Link href="/muebles-a-medida" className="hover:text-white transition-colors">Muebles a Medida</Link></li>
             <li><Link href="/contacto" className="hover:text-white transition-colors">Contacto</Link></li>
+            <li><Link href="/politica-de-privacidad" className="hover:text-white transition-colors">Política de Privacidad</Link></li>
           </ul>
         </div>
         <div>
